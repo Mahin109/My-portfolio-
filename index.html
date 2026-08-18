@@ -62,7 +62,7 @@
       text-transform: uppercase;
       margin-bottom: 1rem;
     }
-    h1, h2, h3, h4, h5 { line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
     .section-title { font-size: 2.5rem; margin-bottom: 1rem; }
     .section-subtitle { color: var(--text-muted); font-size: 1.125rem; max-width: 650px; margin-bottom: 3rem; }
     .text-gradient {
@@ -124,7 +124,7 @@
     .nav-wrapper { display: flex; align-items: center; justify-content: space-between; }
     .logo { font-size: 1.35rem; font-weight: 800; color: #FFF; letter-spacing: -0.03em; }
     .logo span { color: var(--primary); }
-    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
     .nav-links a { font-size: 0.9rem; color: var(--text-muted); transition: var(--transition-standard); }
     .nav-links a:hover { color: var(--text-main); }
 
@@ -141,4 +141,497 @@
       top: 20%; left: 50%;
       transform: translate(-50%, -50%);
       width: 550px; height: 550px;
-      background: radial-gradient(circle, var(--primary-glow) 0
+      background: radial-gradient(circle, var(--primary-glow) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      filter: blur(70px);
+    }
+    .hero h1 { font-size: 3.75rem; margin-bottom: 1.5rem; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; margin-bottom: 4rem; }
+
+    /* Metrics Grid */
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .metric-item h3 { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.25rem; }
+    .metric-item p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+    .service-card h3 { font-size: 1.35rem; margin-bottom: 0.85rem; color: #FFF; }
+    .service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .service-list { list-style: none; border-top: 1px solid var(--bg-card-border); padding-top: 1rem; }
+    .service-list li { color: var(--text-main); font-size: 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .service-list li::before { content: '✓'; color: var(--accent); font-weight: bold; }
+
+    /* Portfolio Filters & Grid */
+    .portfolio-filter { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--bg-card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition-standard);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #0A0E17; border-color: var(--primary); font-weight: 600; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; }
+    .portfolio-card h4 { font-size: 1.3rem; margin-bottom: 0.75rem; color: #FFF; }
+    .portfolio-card .tag { color: var(--primary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block; letter-spacing: 0.05em; }
+    .portfolio-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .stats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Testimonials Section */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .testimonial-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .testimonial-text { color: var(--text-main); font-size: 0.98rem; line-height: 1.6; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.85rem; }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #0A0E17; font-size: 0.9rem;
+    }
+    .author-info h5 { font-size: 0.95rem; color: #FFF; margin-bottom: 0.15rem; }
+    .author-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Certifications & Badges Section */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; text-align: center; }
+    .cert-badge-card {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      transition: var(--transition-standard);
+    }
+    .cert-badge-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .cert-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .cert-badge-card h4 { font-size: 0.95rem; color: #FFF; margin-bottom: 0.25rem; }
+    .cert-badge-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Workflow Horizontal Track */
+    .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .step-number { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+
+    /* Accordion FAQ */
+    .faq-container { max-width: 800px; margin: 0 auto; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--bg-card-border);
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(17, 24, 39, 0.4);
+      border-radius: 0 0 12px 12px;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .faq-item.active .faq-answer { padding: 1.25rem 1.5rem; max-height: 200px; }
+
+    /* Contact Form & Layout */
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-muted); }
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 8px;
+      color: #FFF;
+      outline: none;
+      transition: var(--transition-standard);
+    }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--bg-card-border); padding: 3rem 0; color: var(--text-muted); font-size: 0.875rem; }
+
+    /* Responsive Design Adjustments */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header id="header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">SCALORA<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Work</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#certifications">Badges</a>
+        <a href="#workflow">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Book Growth Call</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <span class="badge">Engineered for Scalable ROI</span>
+      <h1 class="text-gradient">We Turn Customer Acquisition into a Predictable Science</h1>
+      <p>Scalora Digital partners with high-growth SaaS and E-commerce brands to drive profitable revenue through algorithmic media buying, technical search dominance, and CRO.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Claim Free Growth Audit</a>
+        <a href="#portfolio" class="btn btn-secondary">View Case Studies</a>
+      </div>
+      <div class="metrics-grid glass-card">
+        <div class="metric-item">
+          <h3>$14.2M</h3>
+          <p>Profitable Ad Spend Managed</p>
+        </div>
+        <div class="metric-item">
+          <h3>4.6x</h3>
+          <p>Average Blended ROAS</p>
+        </div>
+        <div class="metric-item">
+          <h3>+185%</h3>
+          <p>Avg Pipeline Increase</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <span class="badge">Core Growth Solutions</span>
+      <h2 class="section-title">Built for Full-Funnel Dominance</h2>
+      <p class="section-subtitle">We don't focus on vanity metrics. Every campaign, audit, and creative asset is engineered to lower your CAC and maximize LTV.</p>
+      
+      <div class="services-grid">
+        <div class="glass-card service-card">
+          <h3>Algorithmic Paid Media</h3>
+          <p>High-velocity paid acquisition strategies across Google Search/Shopping, Meta, and LinkedIn designed specifically to scale profitable user pipelines.</p>
+          <ul class="service-list">
+            <li>Custom Conversion Tracking & First-Party Attribution</li>
+            <li>Dynamic Creative Testing Frameworks</li>
+            <li>Bid Management & Retargeting Loops</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card service-card">
+          <h3>Technical SEO & Content Strategy</h3>
+          <p>Engineered search dominance that captures high-intent organic demand and builds lasting category authority for your brand.</p>
+          <ul class="service-list">
+            <li>Core Web Vitals & Technical Crawl Overhauls</li>
+            <li>High-Intent Keyword & Content Mapping</li>
+            <li>Enterprise Link Equity Acquisition</li>
+          </ul>
+        </div>
+
+        <div class="glass-card service-card">
+          <h3>Conversion Rate Architecture (CRO)</h3>
+          <p>Turning traffic into revenue through behavioral analytics, heatmapping, and rapid A/B testing to maximize every click's value.</p>
+          <ul class="service-list">
+            <li>High-Converting Landing Page Engineering</li>
+            <li>Frictionless Checkout & Lead Form Optimization</li>
+            <li>Behavioral Analytics & User Flow Testing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies / Portfolio Section -->
+  <section id="portfolio">
+    <div class="container">
+      <span class="badge">Verified Results</span>
+      <h2 class="section-title">Case Studies</h2>
+      <p class="section-subtitle">A look inside how we help category leaders scale acquisition, reduce waste, and beat performance benchmarks.</p>
+
+      <div class="portfolio-filter">
+        <button class="filter-btn active" onclick="filterProjects('all')">All Client Work</button>
+        <button class="filter-btn" onclick="filterProjects('paid')">Paid Media</button>
+        <button class="filter-btn" onclick="filterProjects('seo')">SEO & CRO</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="glass-card portfolio-card" data-category="paid">
+          <span class="tag">Fintech SaaS</span>
+          <h4>Scaling Series B User Acquisition</h4>
+          <p>Restructured ad account hierarchy, deployed server-side tracking, and optimized creative messaging to reduce acquisition friction.</p>
+          <div class="stats-badge">
+            ⚡ -38% CAC | +180% Demo Requests
+          </div>
+        </div>
+
+        <div class="glass-card portfolio-card" data-category="seo">
+          <span class="tag">B2B Cloud Infrastructure</span>
+          <h4>Enterprise Organic Revenue Overhaul</h4>
+          <p>Re-engineered site architecture, fixed critical technical indexing issues, and deployed high-intent product comparison pages.</p>
+          <div class="stats-badge">
+            📈 +240% Organic Pipeline | 4.8x ROI
+          </div>
+        </div>
+
+        <div class="glass-card portfolio-card" data-category="paid">
+          <span class="tag">DTC E-Commerce</span>
+          <h4>Multi-Channel Scaling to $2M/mo</h4>
+          <p>Diversified ad spend across Meta and Google Shopping while testing high-converting custom landing pages built for scale.</p>
+          <div class="stats-badge">
+            🚀 5.2x Blended ROAS | +65% Revenue
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials">
+    <div class="container">
+      <span class="badge">Client Endorsements</span>
+      <h2 class="section-title">Trusted by Growth Leaders</h2>
+      <p class="section-subtitle">Hear directly from the founders, CMOs, and marketing leads we work alongside every day.</p>
+
+      <div class="testimonials-grid">
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-text">"Scalora Digital completely transformed our paid acquisition funnel. In less than 90 days, they slashed our customer acquisition cost while scaling overall volume."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MS</div>
+            <div class="author-info">
+              <h5>Marcus Sterling</h5>
+              <p>VP of Growth, PayPulse SaaS</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-text">"The most transparent, data-driven team we've ever worked with. Their technical SEO restructuring delivered a permanent bump in qualified inbound leads."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">EL</div>
+            <div class="author-info">
+              <h5>Elena Lin</h5>
+              <p>CMO, CloudScale Infrastructure</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-text">"They treat our marketing budget like their own. The CRO landing page overhauls alone doubled our conversion rate on cold paid traffic."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JR</div>
+            <div class="author-info">
+              <h5>Jason Vance</h5>
+              <p>Founder & CEO, Lumina Apparel</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Badges Section -->
+  <section id="certifications">
+    <div class="container">
+      <span class="badge">Verified Credentials</span>
+      <h2 class="section-title">Official Agency Partners</h2>
+      <p class="section-subtitle">Certified technical expertise across industry-leading ad networks and analytics platforms.</p>
+
+      <div class="certs-grid">
+        <div class="cert-badge-card">
+          <span class="cert-icon">🔍</span>
+          <h4>Google Premier Partner</h4>
+          <p>Search, Shopping & Display</p>
+        </div>
+        <div class="cert-badge-card">
+          <span class="cert-icon">♾️</span>
+          <h4>Meta Business Partner</h4>
+          <p>Paid Social & Attribution</p>
+        </div>
+        <div class="cert-badge-card">
+          <span class="cert-icon">📊</span>
+          <h4>GA4 & Looker Expert</h4>
+          <p>Advanced Server-Side Tracking</p>
+        </div>
+        <div class="cert-badge-card">
+          <span class="cert-icon">⚡</span>
+          <h4>HubSpot Certified</h4>
+          <p>Inbound & Pipeline Automation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow Section -->
+  <section id="workflow">
+    <div class="container">
+      <span class="badge">Execution Methodology</span>
+      <h2 class="section-title">How We Drive Impact</h2>
+      <p class="section-subtitle">A transparent, predictable process engineered to deliver rapid momentum and long-term performance stability.</p>
+
+      <div class="workflow-grid">
+        <div class="glass-card">
+          <div class="step-number">01</div>
+          <h3>Deep Diagnostic</h3>
+          <p>We audit your analytics, funnel conversion points, ad accounts, and competitor positioning to identify untapped growth levers.</p>
+        </div>
+        <div class="glass-card">
+          <div class="step-number">02</div>
+          <h3>Growth Blueprint</h3>
+          <p>We build a bespoke 90-day strategy mapping out exact targets, creative directions, budget allocations, and technical requirements.</p>
+        </div>
+        <div class="glass-card">
+          <div class="step-number">03</div>
+          <h3>Agile Execution</h3>
+          <p>We deploy campaigns, landing pages, and tracking setups fast—testing creatives and audiences in weekly high-velocity sprints.</p>
+        </div>
+        <div class="glass-card">
+          <div class="step-number">04</div>
+          <h3>Scale & Optimize</h3>
+          <p>We continuously double down on top performers, eliminate wasted spend, and scale your channel budget with strict ROI guardrails.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <span class="badge">Clear Answers</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about partnering with Scalora Digital.</p>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question">What minimum ad budgets do you typically work with? <span>+</span></button>
+          <div class="faq-answer">
+            <p>Our performance services yield the best results for brands spending at least $5,000/month across media channels. However, we also offer custom strategy builds for high-potential early-stage companies.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do you handle reporting and transparency? <span>+</span></button>
+          <div class="faq-answer">
+            <p>No monthly PDF summaries weeks after the fact. You get access to a live, real-time dashboard displaying accurate attribution data, combined with bi-weekly strategy calls and a dedicated Slack channel.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Are there long-term lock-in contracts? <span>+</span></button>
+          <div class="faq-answer">
+            <p>We start with a 90-day initial growth runway to establish baseline performance and optimization sprints, after which we operate on flexible month-to-month retention agreements based on results.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div>
+          <span class="badge">Get Started</span>
+          <h2 class="section-title">Ready to Outpace Your Competition?</h2>
+          <p style="color: var(--text-muted); margin-bottom: 2rem;">Book a free, 30-minute growth strategy session. We'll analyze your current ad spend or search performance and outline actionable revenue opportunities.</p>
+          <div style="color: var(--text-muted); font-size: 0.95rem;">
+            <p style="margin-bottom: 0.5rem;"><strong>Direct Inquiry:</strong> hello@scaloradigital.com</p>
+            <p><strong>Response SLA:</strong> Under 24 business hours</p>
+          </div>
+        </div>
+        <form class="glass-card" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" class="form-control" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Current Spend & Scale Goals</label>
+            <textarea id="message" rows="4" class="form-control" placeholder="Tell us about your current marketing setup and target goals..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Growth Audit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p>&copy; 2026 Scalora Digital Agency. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header Scroll State Toggle
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Accordion FAQ Behavior
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    // Portfolio Filter Logic
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Lead Form Handler Placeholder
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Thank you for reaching out! A Scalora Digital strategist will analyze your request and reply within 24 hours.');
+    }
+  </script>
+</body>
+</html>
